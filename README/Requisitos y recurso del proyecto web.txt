@@ -1,0 +1,102 @@
+1. Descripción General
+Este proyecto consiste en un sitio web desarrollado en PHP con base de datos MySQL.
+Incluye páginas públicas y módulos internos que requieren conexión con la base de datos para funcionar.
+
+El entorno de desarrollo utilizado fue Visual Studio Code junto con XAMPP para ejecutar Apache, PHP y MySQL de manera local.
+Además, el proyecto fue subido a un hosting gratuito (InfinityFree) para su funcionamiento en línea.
+
+2. Requisitos para ejecutar el proyecto localmente
+2.1. Software necesario
+
+Visual Studio Code:
+– Editor utilizado para el desarrollo del código.
+– Extensiones recomendadas:
+                   - PHP IntelliSense (opcional)
+                   - PHP Server (opcional)
+
+XAMPP
+– Incluye los servicios necesarios para correr el proyecto:
+                  - Apache (servidor web)
+                  - MySQL (gestor de base de datos) 
+                  - phpMyAdmin (administración de MySQL)
+– Versión recomendada: 7.x o superior (compatible con PHP 7/8)
+
+2.2. Configuración necesaria
+
+Instalar XAMPP.
+                 - Colocar el proyecto dentro de la carpeta:
+                 - C:\xampp\htdocs\ProyectoFinalDG-Tolay\
+
+Iniciar los servicios desde el panel de XAMPP:
+                - Apache
+                - MySQL
+
+Acceder al proyecto desde el navegador:
+               - http://localhost/ProyectoFinalDG-Tolay/
+
+3. Base de Datos
+3.1. Creación de la base
+
+Abrir phpMyAdmin desde XAMPP.
+Crear una base de datos llamada:
+               - dg_soluciones
+Importar el archivo SQL incluido en el proyecto:
+              - /database/base_datos_DG.sql
+
+3.2. Parámetros de conexión
+
+Los parámetros utilizados en el proyecto son:
+$servername = "localhost";
+$username = "root";   
+$password = "";       
+$dbname = "dg_soluciones"; 
+Modificar estos valores en el archivo de conexión (conexion.php) si fuera necesario.
+
+4. Versiones utilizadas
+                   - PHP: 7.x / 8.x
+                   - MySQL: 5.7 / 8
+                   - Apache: versión incluida en XAMPP
+                   - Editor: Visual Studio Code
+
+5. Uso en Hosting (Producción)
+5.1. Hosting
+
+El proyecto está publicado en:
+              - InfinityFree – Hosting gratuito compatible con PHP y MySQL.
+              - link: https://dgcontruccionesysoluciones.infinityfreeapp.com/
+
+5.2. Subida de archivos
+
+Se utilizó el Administrador de Archivos / FTP del servicio para subir todo el proyecto dentro de la carpeta principal del hosting: 
+             - /htdocs/
+
+5.3. Base de datos en hosting
+
+            - Se creó una base desde el panel de InfinityFree (MySQL Databases).
+            - Se importó el mismo archivo SQL utilizado en local.
+            - Se actualizaron los datos de conexión en conexion.php:
+
+Parámetros en InfinityFree:
+            - $servername = "sql100.infinityfree.com";
+            - $username = "if0_40441125";   
+            - $password = "pLdVGcuNd2Kix";       
+            - $dbname = "if0_40441125_dgcys"; 
+
+6. Estructura del proyecto
+
+(Ejemplo, ajustalo si hace falta)
+
+/estilos.css           → Hoja de estilo
+/scripts.js            → Scripts JavaScript
+/pagina/             → Imágenes del sitio
+/trabajos/           → Imágenes de los trabajos
+/uploads/           → Imágenes de las solicitudes
+/database/         → Archivo SQL exportado
+/*.php                → Páginas principales
+/conexion.php    → Archivo de conexión a la base de datos
+/README/      → Requisitos y recursos del proyecto
+
+7. Notas finales
+
+Toda la funcionalidad está probada tanto en entorno local (XAMPP) como en hosting InfinityFree.
+Si el proyecto no conecta a la base en hosting, verificar que los datos del archivo conexion.php coincidan con los proporcionados por InfinityFree.
